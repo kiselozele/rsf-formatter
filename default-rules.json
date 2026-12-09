@@ -1,0 +1,24 @@
+{
+    "rules": [
+        {
+            "pattern": " +",
+            "replacement": "\t"
+        },
+        {
+            "pattern": "\t+",
+            "replacement": "\t"
+        },
+        {
+            "pattern": "\t$",
+            "replacement": ""
+        },
+        {
+            "pattern": "^\\s*\\r?\\n",
+            "replacement": "\n"
+        },
+        {
+            "pattern": "(\r?\n)[ \t]*(\r?\n)(?:[ \t]*\r?\n)+",
+            "replacement": "$1$2"
+        }
+    ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "rsf-formatter",
+  "displayName": "RSF Formatter",
+  "description": "Clean whitespace in the active file using the bundled RSF regex rules, directly from the Command Palette.",
+  "version": "0.0.2",
+  "publisher": "kiselozele",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kiselozele/rsf-formatter.git"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "keywords": [
+    "formatter",
+    "whitespace",
+    "regex",
+    "tabs"
+  ],
+  "activationEvents": [
+    "onCommand:rsfFormatter.cleanWhitespace"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rsfFormatter.cleanWhitespace",
+        "title": "Clean Whitespace",
+        "category": "RSF Formatter"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "rsfFormatter.cleanWhitespace",
+          "when": "editorTextFocus && resourceScheme == file",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "RSF Formatter",
+      "properties": {
+        "rsfFormatter.rulesPath": {
+          "type": "string",
+          "default": "",
+          "scope": "window",
+          "description": "Optional path to a custom regex rules JSON file. Leave empty to use the rules bundled with the extension."
+        },
+        "rsfFormatter.saveBeforeRun": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Save the active file before running the formatter, so the changes are applied to the content on disk."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package",
+    "install-extension": "code --install-extension rsf-formatter-0.0.2.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.1"
+  }
+}
