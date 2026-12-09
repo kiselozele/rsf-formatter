@@ -3,7 +3,7 @@
   "displayName": "RSF Formatter",
   "description": "Clean whitespace in the active file using the bundled RSF regex rules, directly from the Command Palette.",
   "version": "0.0.2",
-  "publisher": "kiselozele",
+  "publisher": "IskrenIvanov",
   "license": "MIT",
   "repository": {
     "type": "git",
